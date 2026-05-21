@@ -1,0 +1,27 @@
+version: "3.9"
+
+services:
+  postgres:
+    build: .
+    container_name: cyber_postgres
+    ports:
+      - "5433:5432"
+    env_file:
+      - .env
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - cyber_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d cyber_insurance"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:
+
+networks:
+  cyber_network:
+    name: cyber_insurance_network
+    driver: bridge
